@@ -12,8 +12,26 @@ import {
     industry,
     setIndustry,
     sortOrder,
-    setSortOrder
+    setSortOrder,
+    companiesData,
   }) {
+  
+    // Dynamic Locations
+    const locations = [
+      "All",
+      ...new Set(
+        companiesData.map((company) => company.location)
+      ),
+    ];
+  
+    // Dynamic Industries
+    const industries = [
+      "All",
+      ...new Set(
+        companiesData.map((company) => company.industry)
+      ),
+    ];
+  
     return (
       <Box
         sx={{
@@ -23,6 +41,7 @@ import {
           marginBottom: 4,
         }}
       >
+        {/* Search */}
         <TextField
           label="Search Company"
           variant="outlined"
@@ -30,6 +49,7 @@ import {
           onChange={(e) => setSearch(e.target.value)}
         />
   
+        {/* Location Filter */}
         <TextField
           select
           label="Location"
@@ -37,12 +57,14 @@ import {
           onChange={(e) => setLocation(e.target.value)}
           sx={{ minWidth: 150 }}
         >
-          <MenuItem value="All">All</MenuItem>
-          <MenuItem value="Bangalore">Bangalore</MenuItem>
-          <MenuItem value="Delhi">Delhi</MenuItem>
-          <MenuItem value="Mumbai">Mumbai</MenuItem>
+          {locations.map((loc) => (
+            <MenuItem key={loc} value={loc}>
+              {loc}
+            </MenuItem>
+          ))}
         </TextField>
   
+        {/* Industry Filter */}
         <TextField
           select
           label="Industry"
@@ -50,23 +72,25 @@ import {
           onChange={(e) => setIndustry(e.target.value)}
           sx={{ minWidth: 150 }}
         >
-          <MenuItem value="All">All</MenuItem>
-          <MenuItem value="Software">Software</MenuItem>
-          <MenuItem value="Finance">Finance</MenuItem>
-          <MenuItem value="Healthcare">Healthcare</MenuItem>
+          {industries.map((ind) => (
+            <MenuItem key={ind} value={ind}>
+              {ind}
+            </MenuItem>
+          ))}
         </TextField>
-
+  
+        {/* Sorting */}
         <TextField
-            select
-            label="Sort By"
-            value={sortOrder}
-            onChange={(e) => setSortOrder(e.target.value)}
-            sx={{ minWidth: 180 }}
-            >
-            <MenuItem value="">Default</MenuItem>
-            <MenuItem value="asc">Name A-Z</MenuItem>
-            <MenuItem value="desc">Name Z-A</MenuItem>
-            </TextField>
+          select
+          label="Sort By"
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
+          sx={{ minWidth: 180 }}
+        >
+          <MenuItem value="">Default</MenuItem>
+          <MenuItem value="asc">Name A-Z</MenuItem>
+          <MenuItem value="desc">Name Z-A</MenuItem>
+        </TextField>
       </Box>
     );
   }

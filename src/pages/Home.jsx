@@ -1,13 +1,12 @@
 import CompanyCard from "../components/CompanyCard.jsx";
 import Filters from "../components/Filters";
-
 import { useState, useEffect } from "react";
-
 import companiesData from "../data/companies.json";
 
 import {
   Box,
   Pagination,
+  CircularProgress 
 } from "@mui/material";
 
 function Home() {
@@ -23,6 +22,9 @@ function Home() {
 
   // Pagination State
   const [page, setPage] = useState(1);
+
+  //loading State
+  const [loading, setLoading] = useState(true);
 
   // Number of cards per page
   const itemsPerPage = 12;
@@ -68,6 +70,12 @@ function Home() {
     setPage(1);
   }, [search, location, industry, sortOrder]);
 
+  useEffect(() => {
+    setTimeout(() => {
+      setLoading(false);
+    }, 1000);
+  }, []);
+
   return (
     <Box
       sx={{
@@ -90,16 +98,32 @@ function Home() {
           setIndustry={setIndustry}
           sortOrder={sortOrder}
           setSortOrder={setSortOrder}
+          companiesData={companiesData}
         />
       </Box>
 
       {/* Company Cards */}
       <Box sx={{ marginBottom: 5 }}>
-        <CompanyCard companies={paginatedSortedCompanies} />
+
+        {
+            loading ? (
+                <Box
+                sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    marginTop: 10,
+                }}
+                >
+                <CircularProgress />
+                </Box>
+            ) : (
+                <CompanyCard companies={paginatedSortedCompanies} />
+            )
+            }
       </Box>
 
       {/* Pagination */}
-      {sortedCompanies.length > itemsPerPage && (
+      {sortedCompanies.length > itemsPerPage && !loading && (
         <Box
           sx={{
             display: "flex",
@@ -112,6 +136,7 @@ function Home() {
               sortedCompanies.length / itemsPerPage
             )}
             variant="outlined"
+            color="primary"
             shape="rounded"
             page={page}
             onChange={handleChange}
