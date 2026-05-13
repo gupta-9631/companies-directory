@@ -2,6 +2,7 @@ import {
     Box,
     TextField,
     MenuItem,
+    Button
   } from "@mui/material";
   
   function Filters({
@@ -16,21 +17,31 @@ import {
     companiesData,
   }) {
   
-    // Dynamic Locations
+   // Dynamic Locations
     const locations = [
-      "All",
-      ...new Set(
+        "All",
+        ...new Set(
         companiesData.map((company) => company.location)
-      ),
+        ),
     ];
-  
+    
     // Dynamic Industries
     const industries = [
-      "All",
-      ...new Set(
+        "All",
+        ...new Set(
         companiesData.map((company) => company.industry)
-      ),
+        ),
     ];
+
+    // clear filter
+    const handleClearFilters = () => {
+        setSearch("");
+        setLocation("All");
+        setIndustry("All");
+        setSortOrder("");
+        setPage(1);
+      };
+
   
     return (
       <Box
@@ -65,19 +76,54 @@ import {
         </TextField>
   
         {/* Industry Filter */}
-        <TextField
-          select
-          label="Industry"
-          value={industry}
-          onChange={(e) => setIndustry(e.target.value)}
-          sx={{ minWidth: 150 }}
-        >
-          {industries.map((ind) => (
-            <MenuItem key={ind} value={ind}>
-              {ind}
-            </MenuItem>
-          ))}
-        </TextField>
+        <Box
+            sx={{
+                position: "relative",
+                minWidth: "180px",
+            }}
+            >
+            <label
+                style={{
+                position: "absolute",
+                top: "-8px",
+                left: "12px",
+                backgroundColor: "white",
+                padding: "0 4px",
+                fontSize: "12px",
+                color: "rgba(0, 0, 0, 0.6)",
+                fontFamily: "Roboto, sans-serif",
+                zIndex: 1,
+                }}
+            >
+                Industry
+            </label>
+
+            <select
+                value={industry}
+                onChange={(e) => setIndustry(e.target.value)}
+                style={{
+                width: "100%",
+                padding: "16.5px 14px",
+                border: "1px solid rgba(0, 0, 0, 0.23)",
+                borderRadius: "4px",
+                fontSize: "16px",
+                fontFamily: "Roboto, sans-serif",
+                backgroundColor: "white",
+                outline: "none",
+                cursor: "pointer",
+                height: "56px",
+                }}
+            >
+                {industries.map((ind, index) => (
+                <option
+                    key={`${ind}-${index}`}
+                    value={ind}
+                >
+                    {ind}
+                </option>
+                ))}
+            </select>
+            </Box>
   
         {/* Sorting */}
         <TextField
@@ -91,6 +137,13 @@ import {
           <MenuItem value="asc">Name A-Z</MenuItem>
           <MenuItem value="desc">Name Z-A</MenuItem>
         </TextField>
+
+        <Button
+        variant="outlined"
+        onClick={handleClearFilters}
+        >
+        Clear Filters
+        </Button>
       </Box>
     );
   }
