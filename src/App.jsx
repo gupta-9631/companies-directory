@@ -1,14 +1,20 @@
-import { useState } from "react";
 import Home from "./pages/Home.jsx"
+import { Box } from "@mui/material";
 
 function App() {
-  const [count, setCount] = useState(0);
 
   return (
-    <>
-      <div>Helo</div>
-      <Home/>
-    </>
+    <Box
+    sx={{
+      padding: {
+        xs: 2,
+        sm: 3,
+        md: 5,
+      },
+    }}
+  >
+    <Home />
+  </Box>
   );
 }
 
