@@ -11,6 +11,8 @@ import {
     setLocation,
     industry,
     setIndustry,
+    sortOrder,
+    setSortOrder
   }) {
     return (
       <Box
@@ -53,6 +55,18 @@ import {
           <MenuItem value="Finance">Finance</MenuItem>
           <MenuItem value="Healthcare">Healthcare</MenuItem>
         </TextField>
+
+        <TextField
+            select
+            label="Sort By"
+            value={sortOrder}
+            onChange={(e) => setSortOrder(e.target.value)}
+            sx={{ minWidth: 180 }}
+            >
+            <MenuItem value="">Default</MenuItem>
+            <MenuItem value="asc">Name A-Z</MenuItem>
+            <MenuItem value="desc">Name Z-A</MenuItem>
+            </TextField>
       </Box>
     );
   }

@@ -42,11 +42,6 @@ function CompanyCard({companies}) {
                 >
                   {company.name}
                 </Typography>
-
-                <Typography variant="body1">
-                  <strong>ID:</strong> {company.id}
-                </Typography>
-
                 <Typography variant="body1">
                   <strong>Location:</strong> {company.location}
                 </Typography>
